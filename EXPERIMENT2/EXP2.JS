@@ -1,5 +1,5 @@
 const fs = require('fs');
-fs.writeFile('example.txt','I am tanvi aagrwal, I am athlete',(err) =>{
+fs.writeFile('example.txt','I am Akshansh Yadav, I am an athlete',(err) =>{
     if(err) throw err;
     console.log('File created!');
 
@@ -9,7 +9,7 @@ fs.writeFile('example.txt','I am tanvi aagrwal, I am athlete',(err) =>{
     });
 
     //UPDATE
-    fs.writeFile('example.txt','I am Tanvi Aagrwal and I am an Athlete.',(err) =>{
+    fs.writeFile('example.txt','I am Akshansh Yadav and I am an Athlete.',(err) =>{
         if (err) throw err;
         console.log('File overwritten (updated)!');
     });
