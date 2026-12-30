@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — To-Do &amp; Productivity Workspace</title>
+  <meta name="description" content="A rich, calm, full-stack to-do workspace with dashboard analytics, calendar planning, categories, notes, and dark mode.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b6b59'/%3E%3Cpath d='M9.5 16.5l4.2 4.2L22.5 12' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var pref = localStorage.getItem('taskflow_theme') || 'system';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var resolved = pref === 'system' ? (prefersDark ? 'dark' : 'light') : pref;
+      document.documentElement.setAttribute('data-theme', resolved);
+      var density = localStorage.getItem('taskflow_density') || 'comfortable';
+      document.documentElement.setAttribute('data-density', density);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-veil"></div>
+  </div>
+
+  <!-- ========== AUTH / LANDING VIEW ========== -->
+  <main id="auth-view" class="landing-shell" hidden>
+    <!-- Top Navbar on Landing / Sign-In Page -->
+    <header class="landing-nav">
+      <a href="#top" class="brand" aria-label="TaskFlow">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+        </span>
+        <span class="brand-name">TaskFlow</span>
+        <span class="env-pill">Workspace v2</span>
+      </a>
+
+      <nav class="landing-nav-links" aria-label="Landing sections">
+        <a href="#landing-preview" class="is-current">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="#landing-features">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Features
+        </a>
+        <a href="#landing-security">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Privacy
+        </a>
+      </nav>
+
+      <div class="landing-nav-actions">
+        <button type="button" class="icon-pill theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="btn btn-subtle btn-sm" id="landing-signin-btn">Sign in</button>
+        <button type="button" class="btn btn-primary btn-sm nav-cta-glow" id="landing-signup-btn">
+          <span>Get started</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Width Hero + Sign-In Card -->
+    <section class="landing-hero" id="landing-preview">
+      <div class="landing-hero-left">
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          Calm, modern task management
+        </div>
+
+        <h1 class="landing-title">
+          Organize your day with <span class="text-gradient">effortless clarity.</span>
+        </h1>
+
+        <p class="landing-lead">
+          Capture tasks in seconds, plan across Calendar and Board views, track live completion analytics, and keep every goal moving forward — in one crisp workspace.
+        </p>
+
+        <!-- Rich Floating Mini-Workspace Preview -->
+        <div class="mock-workspace" aria-hidden="true">
+          <div class="mock-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-tabs">
+              <span class="is-on">Dashboard</span>
+              <span>Tasks</span>
+              <span>Calendar</span>
+              <span>Analytics</span>
+            </div>
+            <span class="mock-chip-live">● Live Sync</span>
+          </div>
+
+          <div class="mock-kpis">
+            <div class="mock-kpi"><span>Total</span><strong>14</strong></div>
+            <div class="mock-kpi"><span>Pending</span><strong>5</strong></div>
+            <div class="mock-kpi is-accent"><span>Completed</span><strong>9</strong></div>
+            <div class="mock-kpi"><span>Rate</span><strong>64%</strong></div>
+          </div>
+
+          <div class="mock-rows">
+            <div class="mock-row">
+              <span class="mock-check is-done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <div class="mock-row-text"><strong>Ship v2 REST API endpoints</strong><span>Work · Completed today</span></div>
+              <span class="badge badge-prio-low">Done</span>
+            </div>
+            <div class="mock-row is-highlight">
+              <span class="mock-check"></span>
+              <div class="mock-row-text"><strong>Prepare final project demo</strong><span>Study · Due today</span></div>
+              <span class="badge badge-prio-high">High</span>
+            </div>
+            <div class="mock-row">
+              <span class="mock-check"></span>
+              <div class="mock-row-text"><strong>Plan weekly workout &amp; groceries</strong><span>Personal · Tomorrow</span></div>
+              <span class="badge badge-prio-medium">Medium</span>
+            </div>
+          </div>
+
+          <div class="mock-float-goal">
+            <span class="mock-float-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <div><strong>Daily Goal · 4/5</strong><span>Almost there — 1 left!</span></div>
+          </div>
+
+          <div class="mock-float-ring">
+            <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="var(--surface-hover)" stroke-width="5"/><circle cx="22" cy="22" r="17" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="106.8" stroke-dashoffset="38" stroke-linecap="round" transform="rotate(-90 22 22)"/></svg>
+            <strong>64%</strong>
+          </div>
+        </div>
+
+        <div class="landing-trust-row" id="landing-security">
+          <span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Encrypted scrypt auth</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Instant auto-save</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> JSON &amp; CSV backup</span>
+        </div>
+      </div>
+
+      <!-- Elevated Sign-In / Create Account Card -->
+      <aside class="landing-auth-wrap" id="auth-card-anchor">
+        <div class="auth-panel landing-auth-card">
+          <div class="auth-card-glow" aria-hidden="true"></div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" role="tab" class="auth-tab is-active" data-auth-mode="login" aria-selected="true">Sign in</button>
+            <button type="button" role="tab" class="auth-tab" data-auth-mode="register" aria-selected="false">Create account</button>
+          </div>
+
+          <div class="auth-heading">
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Sign in to access your tasks, calendar, and analytics.</p>
+          </div>
+
+          <div id="auth-error" class="alert-banner" role="alert" hidden></div>
+
+          <form id="auth-form" novalidate>
+            <div class="field">
+              <label for="auth-user">Username</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="auth-user" type="text" placeholder="e.g. akshansh" autocomplete="username" minlength="3" maxlength="32" required>
+              </div>
+              <span class="field-hint" id="auth-user-hint" hidden>3–32 characters: letters, numbers, . _ -</span>
+            </div>
+
+            <div class="field">
+              <label for="auth-pass">Password</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="auth-pass" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" maxlength="128" required>
+                <button type="button" class="input-action" id="toggle-pass" aria-label="Show password">
+                  <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-6.5 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+              <span class="field-hint" id="auth-pass-hint" hidden>At least 6 characters</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg auth-cta-btn" id="auth-submit">
+              <span class="btn-label">Sign in</span>
+              <span class="spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+
+          <p class="auth-switch-note" id="auth-switch-note">
+            New here? <button type="button" class="text-link" id="auth-switch-btn">Create a free account</button>
+          </p>
+
+          <div class="auth-perks">
+            <div><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Private per-account workspace</div>
+            <div><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Full dark &amp; light themes included</div>
+            <div><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Keyboard shortcuts &amp; undo delete</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Full-Width Feature Grid Below Hero -->
+    <section class="landing-features" id="landing-features">
+      <div class="section-intro">
+        <span class="eyebrow-text">Everything you need</span>
+        <h2>Built to keep your focus sharp, every single day</h2>
+        <p>From quick morning capture to monthly planning and progress insights — TaskFlow adapts to your workflow.</p>
+      </div>
+
+      <div class="feature-bento">
+        <article class="feature-card">
+          <span class="feature-icon feat-teal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          <h3>Smart Overview Dashboard</h3>
+          <p>See daily momentum, overdue alerts, priority focus lists, and category progress bars the instant you sign in.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon feat-indigo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg></span>
+          <h3>List &amp; Board Views</h3>
+          <p>Toggle smoothly between detailed list rows and a 3-column Overdue, Pending, and Completed Kanban board.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon feat-rose"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+          <h3>Interactive Calendar</h3>
+          <p>Spot busy days at a glance, browse monthly deadlines, and schedule tasks directly onto any date.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon feat-amber"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+          <h3>Live Analytics &amp; Backup</h3>
+          <p>Track status donut charts, 7-day workload forecasts, activity history, and export anytime to JSON or CSV.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="landing-cta-band">
+      <div class="landing-cta-inner">
+        <div>
+          <h2>Ready to bring calm to your to-do list?</h2>
+          <p>Create your free account in under 10 seconds and start planning today.</p>
+        </div>
+        <button type="button" class="btn btn-light btn-lg" id="landing-footer-cta">Create free account →</button>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <span>© 2026 TaskFlow Workspace · Node.js + Express REST API</span>
+      <span>Built for calm, focused productivity</span>
+    </footer>
+  </main>
+
+  <!-- ========== APP VIEW ========== -->
+  <div id="app-view" class="app-shell" hidden>
+    <!-- Top Navigation Bar -->
+    <header class="topnav" role="banner">
+      <div class="topnav-left">
+        <button type="button" class="icon-pill mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="#dashboard" class="brand" id="brand-home" aria-label="TaskFlow Dashboard">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          </span>
+          <span class="brand-name">TaskFlow</span>
+        </a>
+        <span class="env-pill env-pill-live"><span class="live-dot"></span>Synced</span>
+      </div>
+
+      <!-- Primary Centered Navigation -->
+      <nav class="topnav-links" aria-label="Primary navigation">
+        <button type="button" class="nav-pill is-active" data-nav-view="dashboard" title="Dashboard (1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav-view="tasks" title="Tasks (2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          <span>Tasks</span>
+          <span class="nav-badge" id="nav-tasks-count">0</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav-view="calendar" title="Calendar (3)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav-view="analytics" title="Analytics (4)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav-view="settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="topnav-right">
+        <button type="button" class="streak-pill" id="nav-streak-pill" title="View streak & consistency (Analytics)">
+          <span class="streak-flame" id="nav-streak-flame" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2c.5 4.2-2.2 6.3-2.2 9.4 0 1.7 1.1 3.1 2.7 3.1 1.7 0 2.9-1.4 2.9-3.4 0-1-.3-2-.8-2.9 2.4 1.6 4.4 4.5 4.4 7.7 0 3.6-2.9 6.6-6.9 6.6-4.2 0-7.1-3-7.1-7.1C5 10.6 8.2 7.2 12 2z"/></svg>
+          </span>
+          <strong id="nav-streak-count">0</strong>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm topnav-cta nav-cta-glow" id="quick-add-cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New task</span>
+        </button>
+
+        <div class="nav-util-group">
+          <!-- Notifications Popover Trigger -->
+          <div class="popover-anchor">
+            <button type="button" class="nav-util-btn" id="notif-btn" aria-label="Task reminders" aria-expanded="false" aria-controls="notif-popover">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot" id="notif-dot" hidden></span>
+            </button>
+
+            <div id="notif-popover" class="popover-panel" hidden role="region" aria-label="Reminders">
+              <div class="popover-head">
+                <strong>Reminders</strong>
+                <span class="badge badge-due" id="notif-count-badge">0 active</span>
+              </div>
+              <div id="notif-list" class="popover-body"></div>
+            </div>
+          </div>
+
+          <span class="nav-util-sep" aria-hidden="true"></span>
+
+          <button type="button" class="nav-util-btn theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="user-chip" id="user-chip-btn" title="Account settings">
+          <span class="user-avatar-wrap">
+            <span class="user-avatar" id="user-avatar">U</span>
+            <span class="user-status-dot" aria-hidden="true"></span>
+          </span>
+          <span class="user-name" id="user-name">User</span>
+          <svg class="user-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body: Sidebar + Main Stage -->
+    <div class="app-body">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Views</div>
+          <button type="button" class="side-link is-active" data-side-nav="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="side-link" data-smart="today">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+            <span>Today</span>
+            <span class="side-count" id="side-today">0</span>
+          </button>
+          <button type="button" class="side-link" data-smart="upcoming">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Upcoming</span>
+            <span class="side-count" id="side-upcoming">0</span>
+          </button>
+          <button type="button" class="side-link" data-smart="overdue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Overdue</span>
+            <span class="side-count is-alert" id="side-overdue">0</span>
+          </button>
+          <button type="button" class="side-link" data-smart="all">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            <span>All Tasks</span>
+            <span class="side-count" id="side-all">0</span>
+          </button>
+          <button type="button" class="side-link" data-smart="done">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Completed</span>
+            <span class="side-count" id="side-done">0</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Categories</div>
+          <button type="button" class="side-link" data-side-cat="study">
+            <span class="cat-dot cat-study"></span>
+            <span>Study</span>
+            <span class="side-count" id="side-cat-study">0</span>
+          </button>
+          <button type="button" class="side-link" data-side-cat="personal">
+            <span class="cat-dot cat-personal"></span>
+            <span>Personal</span>
+            <span class="side-count" id="side-cat-personal">0</span>
+          </button>
+          <button type="button" class="side-link" data-side-cat="work">
+            <span class="cat-dot cat-work"></span>
+            <span>Work</span>
+            <span class="side-count" id="side-cat-work">0</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Workspace</div>
+          <button type="button" class="side-link" data-side-nav="calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            <span>Calendar</span>
+          </button>
+          <button type="button" class="side-link" data-side-nav="analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <span>Analytics</span>
+          </button>
+          <button type="button" class="side-link" data-side-nav="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <!-- Daily Goal & Streak Card -->
+        <div class="sidebar-goal">
+          <div class="side-streak-row">
+            <span class="side-streak-label">
+              <span class="streak-flame" id="side-streak-flame" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2c.5 4.2-2.2 6.3-2.2 9.4 0 1.7 1.1 3.1 2.7 3.1 1.7 0 2.9-1.4 2.9-3.4 0-1-.3-2-.8-2.9 2.4 1.6 4.4 4.5 4.4 7.7 0 3.6-2.9 6.6-6.9 6.6-4.2 0-7.1-3-7.1-7.1C5 10.6 8.2 7.2 12 2z"/></svg>
+              </span>
+              <strong id="side-streak-val">0d streak</strong>
+            </span>
+            <span class="side-streak-best" id="side-streak-best">Best: 0d</span>
+          </div>
+          <div class="goal-top">
+            <span class="goal-title">Daily Goal</span>
+            <span class="goal-ratio" id="side-goal-ratio">0/5</span>
+          </div>
+          <div class="goal-bar"><div class="goal-bar-fill" id="side-goal-fill"></div></div>
+          <p class="goal-caption" id="side-goal-caption">Complete 5 tasks today to hit your goal.</p>
+          <div class="sidebar-footer-actions">
+            <button type="button" class="side-mini-btn" id="shortcuts-btn">
+              <kbd>?</kbd> Shortcuts
+            </button>
+            <button type="button" class="side-mini-btn is-danger" id="logout-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Log out
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main class="stage">
+        <div id="inline-error" class="alert-banner" role="alert" hidden></div>
+
+        <!-- ===== VIEW 1: DASHBOARD / OVERVIEW ===== -->
+        <section id="view-dashboard" class="view-pane">
+          <div class="hero-banner">
+            <div class="hero-banner-copy">
+              <div class="hero-date-pill" id="today-label"></div>
+              <h1 id="greeting">Good afternoon</h1>
+              <p id="greeting-sub">Loading your workspace…</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-light" id="hero-add-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add new task
+                </button>
+                <button type="button" class="btn btn-glass" data-goto-view="calendar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Open Calendar
+                </button>
+              </div>
+              <div class="hero-streak-strip" id="hero-streak-strip" aria-label="7-day completion streak"></div>
+            </div>
+
+            <div class="hero-ring-card">
+              <div class="ring-wrap ring-lg">
+                <svg class="progress-ring" viewBox="0 0 88 88" aria-hidden="true">
+                  <circle class="ring-track-hero" cx="44" cy="44" r="36"/>
+                  <circle class="ring-fill-hero" id="progress-ring-fill" cx="44" cy="44" r="36"/>
+                </svg>
+                <div class="ring-center">
+                  <strong id="progress-pct">0%</strong>
+                  <span>done</span>
+                </div>
+              </div>
+              <div class="hero-ring-meta">
+                <div class="hero-meta-row"><span>Completed</span><strong id="hero-done-count">0 / 0</strong></div>
+                <div class="hero-meta-row"><span>Due today</span><strong id="hero-today-count">0</strong></div>
+                <div class="hero-meta-row"><span>High priority</span><strong id="hero-high-count">0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="stats-grid">
+            <button type="button" class="stat-card" data-stat-jump="all">
+              <div class="stat-top">
+                <span class="stat-label">Total Tasks</span>
+                <span class="stat-icon stat-icon-neutral">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                </span>
+              </div>
+              <strong class="stat-value" id="stat-total">0</strong>
+              <span class="stat-sub" id="stat-total-sub">Across 3 categories</span>
+            </button>
+
+            <button type="button" class="stat-card" data-stat-jump="pending">
+              <div class="stat-top">
+                <span class="stat-label">Pending</span>
+                <span class="stat-icon stat-icon-teal">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+              </div>
+              <strong class="stat-value" id="stat-pending">0</strong>
+              <span class="stat-sub" id="stat-pending-sub">0 high priority</span>
+            </button>
+
+            <button type="button" class="stat-card" data-stat-jump="done">
+              <div class="stat-top">
+                <span class="stat-label">Completed</span>
+                <span class="stat-icon stat-icon-green">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <strong class="stat-value" id="stat-done">0</strong>
+              <span class="stat-sub" id="stat-done-sub">0% completion rate</span>
+            </button>
+
+            <button type="button" class="stat-card" data-stat="overdue" data-stat-jump="overdue">
+              <div class="stat-top">
+                <span class="stat-label">Overdue</span>
+                <span class="stat-icon stat-icon-rose">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <strong class="stat-value" id="stat-overdue">0</strong>
+              <span class="stat-sub" id="stat-overdue-sub">All caught up</span>
+            </button>
+          </div>
+
+          <!-- Bento Grid -->
+          <div class="bento-grid">
+            <div class="bento-main">
+              <!-- Quick add card inside overview -->
+              <section class="panel composer-panel" aria-label="Quick add task">
+                <form id="dash-add-form" class="mini-composer">
+                  <span class="composer-plus" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                  <input id="dash-title" type="text" placeholder="Quick capture a task…" maxlength="200" aria-label="Quick add task title" required>
+                  <select id="dash-cat" class="mini-select" aria-label="Quick task category">
+                    <option value="personal">Personal</option>
+                    <option value="study">Study</option>
+                    <option value="work">Work</option>
+                  </select>
+                  <select id="dash-prio" class="mini-select" aria-label="Quick task priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
+              </section>
+
+              <!-- Focus Tasks -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Priority Focus</h2>
+                    <p>Overdue, due today, and high-priority items</p>
+                  </div>
+                  <button type="button" class="text-link" data-goto-view="tasks">View all →</button>
+                </div>
+                <div id="dash-focus-list" class="dash-task-list"></div>
+              </section>
+
+              <!-- Recently Completed -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Recent Wins</h2>
+                    <p>Tasks you checked off most recently</p>
+                  </div>
+                  <button type="button" class="text-link" data-smart="done">See completed →</button>
+                </div>
+                <div id="dash-done-list" class="dash-task-list"></div>
+              </section>
+            </div>
+
+            <div class="bento-side">
+              <!-- Category Breakdown -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>By Category</h2>
+                    <p>Completion progress</p>
+                  </div>
+                </div>
+                <div id="dash-cat-bars" class="bar-stack"></div>
+              </section>
+
+              <!-- Priority Snapshot -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Pending Priorities</h2>
+                    <p>Workload distribution</p>
+                  </div>
+                </div>
+                <div class="stacked-bar" id="dash-prio-strip"></div>
+                <div id="dash-prio-legend" class="legend-grid"></div>
+              </section>
+
+              <!-- Upcoming Timeline -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Upcoming Dates</h2>
+                    <p>Next scheduled deadlines</p>
+                  </div>
+                  <button type="button" class="text-link" data-goto-view="calendar">Calendar →</button>
+                </div>
+                <div id="dash-upcoming-list" class="timeline-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 2: TASKS MANAGER ===== -->
+        <section id="view-tasks" class="view-pane" hidden>
+          <div class="page-head">
+            <div>
+              <h1 id="tasks-view-title">All Tasks</h1>
+              <p id="tasks-view-subtitle">Organize, filter, and track every item in one place.</p>
+            </div>
+            <div class="view-switcher" role="group" aria-label="Layout mode">
+              <button type="button" class="view-switch-btn is-active" data-layout="list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                List
+              </button>
+              <button type="button" class="view-switch-btn" data-layout="board">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+                Board
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Composer -->
+          <section class="composer-card" aria-label="Add new task">
+            <form id="add-form">
+              <div class="composer-main">
+                <span class="composer-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <input id="task-title" type="text" placeholder="Add a new task… (press N to focus)" aria-label="New task title" maxlength="200" autocomplete="off" required>
+                <button type="button" class="btn btn-subtle btn-sm" id="toggle-note-btn" aria-expanded="false" aria-controls="composer-note-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>Note</span>
+                </button>
+                <button type="submit" class="btn btn-primary" id="add-btn">
+                  <span>Add task</span>
+                </button>
+              </div>
+
+              <div id="composer-note-wrap" class="composer-note" hidden>
+                <textarea id="task-notes" rows="2" maxlength="500" placeholder="Optional details, links, or checklist context…" aria-label="Task notes"></textarea>
+              </div>
+
+              <div class="composer-controls">
+                <div class="control-group">
+                  <span class="control-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    <select id="task-priority" aria-label="Priority">
+                      <option value="low">Low priority</option>
+                      <option value="medium" selected>Medium priority</option>
+                      <option value="high">High priority</option>
+                    </select>
+                  </span>
+
+                  <span class="control-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <select id="task-category" aria-label="Category">
+                      <option value="personal" selected>Personal</option>
+                      <option value="study">Study</option>
+                      <option value="work">Work</option>
+                    </select>
+                  </span>
+
+                  <span class="control-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <input id="task-due" type="date" aria-label="Due date">
+                  </span>
+
+                  <div class="date-presets" role="group" aria-label="Quick due date presets">
+                    <button type="button" class="preset-chip" data-date-preset="today">Today</button>
+                    <button type="button" class="preset-chip" data-date-preset="tomorrow">Tomorrow</button>
+                    <button type="button" class="preset-chip" data-date-preset="week">+7d</button>
+                  </div>
+                </div>
+
+                <span class="shortcut-hint" aria-hidden="true"><kbd>Enter</kbd> to save</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Toolbar -->
+          <section class="toolbar" aria-label="Filter and search tasks">
+            <div class="toolbar-top">
+              <div class="segmented" role="group" aria-label="Filter by status">
+                <button type="button" class="seg-btn is-active" data-status="">
+                  All <span class="seg-count" id="count-all">0</span>
+                </button>
+                <button type="button" class="seg-btn" data-status="pending">
+                  Pending <span class="seg-count" id="count-pending">0</span>
+                </button>
+                <button type="button" class="seg-btn" data-status="done">
+                  Done <span class="seg-count" id="count-done">0</span>
+                </button>
+              </div>
+
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="search-input" type="search" placeholder="Search title or notes…" aria-label="Search tasks">
+                <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+                <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-bottom">
+              <div class="chip-row" role="group" aria-label="Filter by category">
+                <button type="button" class="filter-chip is-active" data-category="">All categories</button>
+                <button type="button" class="filter-chip" data-category="study"><span class="cat-dot cat-study"></span>Study</button>
+                <button type="button" class="filter-chip" data-category="personal"><span class="cat-dot cat-personal"></span>Personal</button>
+                <button type="button" class="filter-chip" data-category="work"><span class="cat-dot cat-work"></span>Work</button>
+              </div>
+
+              <div class="toolbar-actions">
+                <select id="filter-priority" class="mini-select" aria-label="Filter by priority">
+                  <option value="">All priorities</option>
+                  <option value="high">High priority</option>
+                  <option value="medium">Medium priority</option>
+                  <option value="low">Low priority</option>
+                </select>
+
+                <select id="sort-select" class="mini-select" aria-label="Sort tasks">
+                  <option value="newest">Sort: Default</option>
+                  <option value="due">Sort: Due date</option>
+                  <option value="priority">Sort: Priority</option>
+                  <option value="title">Sort: A–Z</option>
+                  <option value="oldest">Sort: Oldest</option>
+                </select>
+
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="clear-done-btn" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                  <span>Clear done</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- List container -->
+          <ul id="task-list" class="task-list" role="list"></ul>
+
+          <!-- Board container -->
+          <div id="task-board" class="board-grid" hidden></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-art" aria-hidden="true">
+              <svg viewBox="0 0 120 96" fill="none">
+                <rect x="18" y="14" width="84" height="68" rx="14" fill="currentColor" opacity="0.06"/>
+                <rect x="28" y="28" width="64" height="14" rx="7" fill="currentColor" opacity="0.09"/>
+                <circle cx="38" cy="35" r="4" fill="var(--accent)" opacity="0.6"/>
+                <rect x="28" y="49" width="48" height="10" rx="5" fill="currentColor" opacity="0.09"/>
+                <rect x="28" y="65" width="56" height="8" rx="4" fill="currentColor" opacity="0.06"/>
+                <circle cx="92" cy="70" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+                <path d="M85.5 70.5l4.2 4.2 8.8-9" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 id="empty-title">Your slate is clean</h3>
+            <p id="empty-desc">Add your first task above to start organizing your day.</p>
+            <button type="button" class="btn btn-subtle btn-sm" id="reset-filters-btn" hidden>Reset filters</button>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 3: CALENDAR ===== -->
+        <section id="view-calendar" class="view-pane" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Calendar</h1>
+              <p>Visualize deadlines across the month and plan tasks day by day.</p>
+            </div>
+            <div class="cal-controls">
+              <button type="button" class="icon-pill" id="cal-prev" aria-label="Previous month">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <strong class="cal-month-label" id="cal-month-label">December 2026</strong>
+              <button type="button" class="icon-pill" id="cal-next" aria-label="Next month">
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button type="button" class="btn btn-subtle btn-sm" id="cal-today">Today</button>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <div class="panel cal-panel">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="cal-grid" class="cal-grid"></div>
+            </div>
+
+            <aside class="panel cal-agenda">
+              <div class="panel-head">
+                <div>
+                  <h2 id="agenda-date-title">Selected Day</h2>
+                  <p id="agenda-date-sub">0 tasks scheduled</p>
+                </div>
+              </div>
+              <div id="agenda-list" class="dash-task-list"></div>
+              <form id="agenda-add-form" class="agenda-form">
+                <input id="agenda-title" type="text" placeholder="Schedule a task for this day…" maxlength="200" required>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 4: ANALYTICS ===== -->
+        <section id="view-analytics" class="view-pane" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Analytics &amp; Insights</h1>
+              <p>Track completion rates, category balance, upcoming workload, and recent activity.</p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" id="analytics-export-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card static-card">
+              <span class="stat-label">Completion Rate</span>
+              <strong class="stat-value" id="an-rate">0%</strong>
+              <span class="stat-sub" id="an-rate-sub">0 of 0 tasks</span>
+            </div>
+            <div class="stat-card static-card">
+              <span class="stat-label">Overdue Items</span>
+              <strong class="stat-value" id="an-overdue">0</strong>
+              <span class="stat-sub">Pending past due date</span>
+            </div>
+            <div class="stat-card static-card">
+              <span class="stat-label">Dated Tasks</span>
+              <strong class="stat-value" id="an-dated">0%</strong>
+              <span class="stat-sub" id="an-dated-sub">0 with due dates</span>
+            </div>
+            <div class="stat-card static-card">
+              <span class="stat-label">High Priority Left</span>
+              <strong class="stat-value" id="an-high">0</strong>
+              <span class="stat-sub">Active urgent items</span>
+            </div>
+          </div>
+
+          <section class="panel streak-analytics-card" style="margin-bottom: 16px;" id="an-streak-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Streak &amp; Consistency</h2>
+                <p id="an-streak-status">Complete a task each day to build your streak</p>
+              </div>
+              <div class="streak-stat-pills">
+                <div class="streak-mini-stat">
+                  <span class="streak-flame is-active" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c.5 4.2-2.2 6.3-2.2 9.4 0 1.7 1.1 3.1 2.7 3.1 1.7 0 2.9-1.4 2.9-3.4 0-1-.3-2-.8-2.9 2.4 1.6 4.4 4.5 4.4 7.7 0 3.6-2.9 6.6-6.9 6.6-4.2 0-7.1-3-7.1-7.1C5 10.6 8.2 7.2 12 2z"/></svg></span>
+                  <div><strong id="an-streak-current">0</strong><span>Current</span></div>
+                </div>
+                <div class="streak-mini-stat">
+                  <div><strong id="an-streak-best">0</strong><span>Best</span></div>
+                </div>
+                <div class="streak-mini-stat">
+                  <div><strong id="an-streak-days">0</strong><span>Active days</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="heatmap-row" id="an-heatmap" aria-label="Last 14 days completion activity"></div>
+          </section>
+
+          <div class="analytics-grid">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Status Distribution</h2><p>Overall workspace health</p></div></div>
+              <div class="donut-layout">
+                <svg class="donut-svg" viewBox="0 0 160 160" id="an-donut-svg" aria-label="Task status chart"></svg>
+                <div class="donut-legend" id="an-donut-legend"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Next 7 Days Load</h2><p>Pending tasks due each day</p></div></div>
+              <div id="an-week-bars" class="week-chart"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Category Performance</h2><p>Completed vs pending per category</p></div></div>
+              <div id="an-cat-bars" class="bar-stack"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Priority Breakdown</h2><p>Completion progress by urgency</p></div></div>
+              <div id="an-prio-bars" class="bar-stack"></div>
+            </section>
+          </div>
+
+          <section class="panel" style="margin-top: 16px;">
+            <div class="panel-head"><div><h2>Recent Activity</h2><p>Latest task creations, updates, and completions</p></div></div>
+            <div id="an-activity" class="activity-list"></div>
+          </section>
+        </section>
+
+        <!-- ===== VIEW 5: SETTINGS ===== -->
+        <section id="view-settings" class="view-pane" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Settings</h1>
+              <p>Customize your workspace appearance, defaults, and account exports.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel">
+              <div class="panel-head"><div><h2>Account</h2><p>Your private TaskFlow profile</p></div></div>
+              <div class="profile-row">
+                <span class="profile-avatar" id="set-avatar">U</span>
+                <div>
+                  <strong id="set-username">username</strong>
+                  <span id="set-joined">Member</span>
+                </div>
+              </div>
+              <div class="settings-divider"></div>
+              <button type="button" class="btn btn-danger-ghost btn-sm" id="set-logout-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sign out of TaskFlow
+              </button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Appearance</h2><p>Theme and layout density</p></div></div>
+              <div class="theme-swatches" role="group" aria-label="Theme preference">
+                <button type="button" class="swatch-btn" data-set-theme="light">
+                  <span class="swatch-preview swatch-light"></span>
+                  <span>Light</span>
+                </button>
+                <button type="button" class="swatch-btn" data-set-theme="dark">
+                  <span class="swatch-preview swatch-dark"></span>
+                  <span>Dark</span>
+                </button>
+                <button type="button" class="swatch-btn" data-set-theme="system">
+                  <span class="swatch-preview swatch-system"></span>
+                  <span>System</span>
+                </button>
+              </div>
+              <div class="settings-divider"></div>
+              <div class="setting-row">
+                <div><strong>Display density</strong><span>Choose spacing for task rows</span></div>
+                <select id="set-density" class="mini-select" aria-label="Display density">
+                  <option value="comfortable">Comfortable</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Task Defaults</h2><p>Speed up capturing new items</p></div></div>
+              <div class="setting-row">
+                <div><strong>Default priority</strong><span>Applied when composer resets</span></div>
+                <select id="set-def-prio" class="mini-select" aria-label="Default priority">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div><strong>Default category</strong><span>Pre-selected category tag</span></div>
+                <select id="set-def-cat" class="mini-select" aria-label="Default category">
+                  <option value="personal">Personal</option>
+                  <option value="study">Study</option>
+                  <option value="work">Work</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div><strong>Daily goal</strong><span>Target tasks completed per day</span></div>
+                <select id="set-daily-goal" class="mini-select" aria-label="Daily task goal">
+                  <option value="3">3 tasks</option>
+                  <option value="5">5 tasks</option>
+                  <option value="8">8 tasks</option>
+                  <option value="10">10 tasks</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2>Data &amp; Export</h2><p>Download a backup copy anytime</p></div></div>
+              <p class="settings-copy">Export your complete task list including notes, categories, priorities, due dates, and timestamps.</p>
+              <div class="export-btns">
+                <button type="button" class="btn btn-subtle btn-sm" id="export-json-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download JSON
+                </button>
+                <button type="button" class="btn btn-subtle btn-sm" id="export-csv-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Download CSV
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <span>TaskFlow Workspace · Press <kbd>?</kbd> for keyboard shortcuts</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== TASK DETAIL INSPECTOR DRAWER ========== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="task-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-heading">Task Details</h2>
+      <button type="button" class="icon-pill" id="drawer-close" aria-label="Close details">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="drawer-form" class="drawer-body">
+      <div class="drawer-status-bar">
+        <button type="button" class="btn btn-subtle btn-sm" id="drawer-toggle-status">Mark complete</button>
+        <span class="badge" id="drawer-status-badge">Pending</span>
+      </div>
+
+      <div class="field">
+        <label for="drawer-title">Title</label>
+        <input id="drawer-title" type="text" maxlength="200" required>
+      </div>
+
+      <div class="field">
+        <label for="drawer-notes">Notes</label>
+        <textarea id="drawer-notes" rows="4" maxlength="500" placeholder="Add context, links, or details…"></textarea>
+      </div>
+
+      <div class="drawer-grid-2">
+        <div class="field">
+          <label for="drawer-priority">Priority</label>
+          <select id="drawer-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="drawer-category">Category</label>
+          <select id="drawer-category">
+            <option value="personal">Personal</option>
+            <option value="study">Study</option>
+            <option value="work">Work</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="drawer-due">Due date</label>
+        <input id="drawer-due" type="date">
+      </div>
+
+      <div class="drawer-meta" id="drawer-meta"></div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-subtle btn-sm" id="drawer-dup-btn">Duplicate</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="drawer-del-btn">Delete</button>
+        <button type="submit" class="btn btn-primary btn-sm" style="margin-left:auto;">Save changes</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- ========== SHORTCUTS MODAL ========== -->
+  <div id="shortcuts-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+          <p>Navigate TaskFlow effortlessly</p>
+        </div>
+        <button type="button" class="icon-pill" id="shortcuts-close" aria-label="Close shortcuts">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="shortcut-list">
+        <div><span>Focus new task input</span><kbd>N</kbd></div>
+        <div><span>Search tasks</span><kbd>/</kbd></div>
+        <div><span>Go to Dashboard</span><kbd>1</kbd></div>
+        <div><span>Go to Tasks</span><kbd>2</kbd></div>
+        <div><span>Go to Calendar</span><kbd>3</kbd></div>
+        <div><span>Go to Analytics</span><kbd>4</kbd></div>
+        <div><span>Close drawer / clear search</span><kbd>Esc</kbd></div>
+        <div><span>Show shortcuts</span><kbd>?</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

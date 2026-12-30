@@ -1,0 +1,107 @@
+{
+ "info": {
+  "name": "To-Do List API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Create task",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":\"Study Express\"}"
+    }
+   }
+  },
+  {
+   "name": "All tasks",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/tasks",
+    "header": []
+   }
+  },
+  {
+   "name": "Done tasks",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/tasks?status=done",
+    "header": []
+   }
+  },
+  {
+   "name": "Search",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/tasks?search=express",
+    "header": []
+   }
+  },
+  {
+   "name": "One task",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/tasks/1",
+    "header": []
+   }
+  },
+  {
+   "name": "Update task",
+   "request": {
+    "method": "PATCH",
+    "url": "http://localhost:3000/tasks/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\":\"done\"}"
+    }
+   }
+  },
+  {
+   "name": "Delete task",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:3000/tasks/1",
+    "header": []
+   }
+  },
+  {
+   "name": "Error: empty title",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\":\"\"}"
+    }
+   }
+  },
+  {
+   "name": "Error: not found",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/tasks/999",
+    "header": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "todo-list-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TaskFlow — full-stack Express REST API and modern To-Do web app",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.0",
+    "mongoose": "^9.13.6"
+  }
+}
